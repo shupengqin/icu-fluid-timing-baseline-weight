@@ -1,0 +1,12 @@
+# Never commit data or derived outputs (PhysioNet data use agreements)
+results/
+**/results/
+*.csv
+*.csv.gz
+*.parquet
+*.png
+*.pdf
+*.log
+__pycache__/
+.Rhistory
+.env

@@ -128,6 +128,7 @@ def fw_row(db, expo):
 TWO, THREE = ("MIMIC-IV", "eICU"), ("MIMIC-IV", "eICU", "SICdb")
 rows = [
     ("A", "From admission weight\n(all weighed)", TWO, lambda db: ec_row(db, "体重定义", "naive（入科体重，全部 W）")),
+    ("A", "From admission weight\n(validation subsample)", TWO, lambda db: bt_row(db, "X_A")),
     ("A", "From first measured weight", TWO, lambda db: bt_row(db, "X_T")),  # validation subsample, as Table S4
     ("A", "From first measured weight,\nregression calibration", TWO,
      lambda db: ec_row(db, "体重定义", "回归校准（全部 W，bootstrap CI）")),
@@ -144,7 +145,7 @@ HEADS = {"A": "A  Weight change, by baseline", "B": "B  Charted balance, split a
 colors = {"MIMIC-IV": "#2f6690", "eICU": "#c05621", "SICdb": "#2f855a"}
 markers = {"MIMIC-IV": "s", "eICU": "o", "SICdb": "^"}
 plt.rcParams.update({"font.size": 7})
-fig, ax = plt.subplots(figsize=(7.0, 5.6))
+fig, ax = plt.subplots(figsize=(7.0, 6.0))
 y, ticks, labels, seen = 0.0, [], [], set()
 for i, (panel, lab, dbs, get) in enumerate(rows):
     if i == 0 or rows[i - 1][0] != panel:

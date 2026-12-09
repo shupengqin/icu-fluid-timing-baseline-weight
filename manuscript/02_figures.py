@@ -112,7 +112,7 @@ TWO, THREE = ("MIMIC-IV", "eICU"), ("MIMIC-IV", "eICU", "SICdb")
 rows = [
     ("A", "From admission weight (all weighed)", TWO, lambda db: ec_row(db, "体重定义", "naive（入科体重，全部 W）")),
     ("A", "From first measured weight (validation subsample)", TWO,
-     lambda db: ec_row(db, "体重定义", "参照（第0天实测体重，验证子样本）")),
+     lambda db: bt_row(db, "X_T")),  # same validation subsample as the fluid-adjusted row and Table S4
     ("A", "From first measured weight, regression calibration", TWO,
      lambda db: ec_row(db, "体重定义", "回归校准（全部 W，bootstrap CI）")),
     ("A", "From first measured weight minus fluid charted\nsince admission weight (validation subsample)", TWO,

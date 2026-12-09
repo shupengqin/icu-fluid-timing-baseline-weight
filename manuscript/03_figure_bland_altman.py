@@ -29,7 +29,7 @@ def ba_moments(d, g):
 
 
 def mimic():
-    conn = psycopg2.connect(host="localhost", port=5442, user="postgres", password="postgres", dbname="mimiciv31")
+    conn = psycopg2.connect(dbname="mimiciv31")
     q = lambda s: pd.read_sql(s, conn)  # noqa: E731
     pairs = q("""
     SELECT p.stay_id AS sid, p.wt1, p.wt2, io.net_ml, io.no_input_rows, io.no_output_rows
@@ -53,7 +53,7 @@ def mimic():
 
 
 def eicu():
-    conn = psycopg2.connect(host="localhost", port=5442, user="postgres", password="postgres", dbname="eicu")
+    conn = psycopg2.connect(dbname="eicu")
     q = lambda s: pd.read_sql(s, conn)  # noqa: E731
     pairs = q("""
     SELECT p.patientunitstayid AS sid, p.wt1, p.wt2, io.net_ml, io.no_input_rows, io.no_output_rows

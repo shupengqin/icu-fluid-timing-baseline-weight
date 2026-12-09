@@ -71,7 +71,7 @@ labs AS (
   SELECT l.caseid,
          MAX(l.val) FILTER (WHERE l.labid IN (454, 465, 657)) AS lactate_max,
          MAX(l.val) FILTER (WHERE l.labid IN (367, 368))      AS creatinine_max,
-         MIN(l.val) FILTER (WHERE l.labid IN (171, 387))      AS albumin_min
+         MIN(CASE WHEN l.labid = 287 THEN l.val WHEN l.labid = 171 THEN l.val / 10 END) AS albumin_min  -- g/dL; 287 serum albumin (g/dL), 171 albumin (g/L)
   FROM sicdb.lab_sub l JOIN fluidf.lm_cohort c USING (caseid)
   WHERE l."offset" BETWEEN c.t0 - 6 * 3600 AND c.t0 + 24 * 3600
   GROUP BY 1

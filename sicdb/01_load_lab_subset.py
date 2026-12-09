@@ -7,7 +7,7 @@ import psycopg2
 
 SRC = os.path.join(os.environ["SICDB_DIR"], "laboratory.csv.gz")
 KEEP = {454: "lactate", 465: "lactate", 657: "lactate", 367: "creatinine", 368: "creatinine",
-        171: "albumin", 387: "albumin"}
+        171: "albumin", 287: "albumin"}
 
 conn = psycopg2.connect(dbname="sicdb")
 cur = conn.cursor()

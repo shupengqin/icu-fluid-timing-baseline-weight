@@ -34,7 +34,7 @@ All derived tables are written to a schema `fluidf` in each database. SQL files 
 | `eicu/` | eICU-CRD | Same pipeline for eICU (`01`–`03`) and the infusion-pump sensitivity analysis (`04`, `05`) | Agreement; fluid overload definitions |
 | `layer2/` | MIMIC-IV, eICU | Patient-day tables (`01`, `02`), code status (`04`) and mixed-effects models of who is weighed (`03_layer2_models.R`) | Who is weighed |
 | `carevue/` | MIMIC-III | Admission versus first daily weight and landmark analysis in CareVue | Admission weight; baseline timing |
-| `error_correction/` | MIMIC-IV, eICU, SICdb | Admission-weight error, regression calibration and SIMEX (`01`); fluid between the two weighings (`02`, `05`); fluid-adjusted baseline (`03`); early/late split at the first weighing (`04`, `06`); fixed 6-h and 12-h splits (`07`–`09`) | Baseline weight: error and timing; Supplementary Table S4 |
+| `error_correction/` | MIMIC-IV, eICU, SICdb | Admission-weight error, regression calibration and SIMEX (`01`); fluid between the two weighings (`02`, `05`); fluid-adjusted baseline (`03`); early/late split at the first weighing (`04`, `06`); fixed 6-h and 12-h splits (`07`–`09`); missing values per covariate (`10`) | Baseline weight: error and timing; Supplementary Tables S4–S5 |
 | `replication/` | MIMIC-IV | Replication of the published sepsis analysis (`01`, `02`) and bootstrap ratio-of-odds-ratios tests (`03`) | Replication of a published analysis |
 | `sicdb/` | SICdb | Laboratory subset (`01`), landmark cohort, fluid balance and covariates (`02`), Table 1 column (`03`) | Fixed-time split (SICdb) |
 | `manuscript/` | all | Table 1 and flow counts (`01_table1.py`), Figures 1 and 2 (`02_figures.py`) | Table 1, Figures 1–2 |
